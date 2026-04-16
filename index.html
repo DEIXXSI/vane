@@ -1,0 +1,603 @@
+
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Зайка, я тебя люблю! ✨</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts для элегантности -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* легкий эффект, чтобы не мешать выделению */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #0a0f1e, #010101);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #eef5ff;
+            position: relative;
+        }
+
+        /* Анимированные звезды / частицы на фоне */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #4c9aff;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle 3s infinite alternate;
+            box-shadow: 0 0 8px #2e6eff;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* основной контейнер */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 2rem 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* карточка с плавными анимациями */
+        .love-card {
+            background: rgba(5, 10, 25, 0.55);
+            backdrop-filter: blur(12px);
+            border-radius: 60px 60px 70px 70px;
+            padding: 2rem 2rem 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(30, 144, 255, 0.2) inset, 0 0 15px rgba(0, 180, 255, 0.3);
+            border: 1px solid rgba(70, 130, 200, 0.4);
+            transition: all 0.4s ease;
+            animation: floatGlow 6s infinite ease-in-out;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translateY(0px); box-shadow: 0 25px 45px rgba(0,0,0,0.5), 0 0 0 2px rgba(30,144,255,0.2) inset; }
+            50% { transform: translateY(-10px); box-shadow: 0 35px 55px rgba(0,0,0,0.7), 0 0 0 3px rgba(70, 180, 255, 0.5) inset, 0 0 25px #1e88e5; }
+            100% { transform: translateY(0px); box-shadow: 0 25px 45px rgba(0,0,0,0.5), 0 0 0 2px rgba(30,144,255,0.2) inset; }
+        }
+
+        /* стили для прозвища Зайка */
+        .nickname {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a0d0ff, #2c7eff, #002bff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px #0055ff80;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            animation: pulseText 2.2s infinite;
+        }
+
+        @keyframes pulseText {
+            0% { opacity: 0.9; text-shadow: 0 0 5px #0080ff; }
+            100% { opacity: 1; text-shadow: 0 0 25px #3e8eff; }
+        }
+
+        .heart-icon {
+            font-size: 3rem;
+            color: #ff3366;
+            filter: drop-shadow(0 0 12px #ff2a6e);
+            animation: heartbeat 1.4s infinite;
+            display: inline-block;
+            margin: 0 0.5rem;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+
+        .main-message {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 1rem 0;
+            letter-spacing: 1px;
+        }
+
+        .description {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin: 1.5rem 0;
+            color: #ccdeff;
+            font-weight: 300;
+        }
+
+        /* кнопки с анимацией */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0 20px;
+        }
+
+        .btn {
+            background: rgba(0, 20, 60, 0.7);
+            backdrop-filter: blur(4px);
+            border: 1.5px solid #2e7aff;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #eef5ff;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn i {
+            font-size: 1.3rem;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            background: #1e5eff;
+            border-color: #cceeff;
+            transform: scale(1.05) translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 100, 255, 0.5);
+        }
+
+        .btn:hover i {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        /* галерея/изображения с анимацией */
+        .images-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 50px 0 20px;
+        }
+
+        .image-frame {
+            width: 180px;
+            height: 220px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            border: 2px solid #2e7aff80;
+            box-shadow: 0 15px 25px -10px black;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s, filter 0.4s;
+            filter: brightness(0.95) contrast(1.05);
+        }
+
+        .image-frame:hover {
+            transform: translateY(-12px) rotate(2deg);
+            border-color: #6caaff;
+            box-shadow: 0 25px 35px -12px #006eff80;
+        }
+
+        .image-frame:hover img {
+            transform: scale(1.1);
+            filter: brightness(1.1);
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            width: 100%;
+            text-align: center;
+            padding: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+            letter-spacing: 1px;
+        }
+
+        /* счетчик сердец/тайная анимация */
+        .secret-counter {
+            margin: 20px 0;
+            font-size: 1.2rem;
+            background: #00143380;
+            border-radius: 100px;
+            padding: 8px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(8px);
+        }
+
+        .floating-hearts {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* текст с пожеланием */
+        .love-quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            background: linear-gradient(120deg, #030c1f, #021a3b);
+            padding: 20px;
+            border-radius: 45px;
+            margin-top: 35px;
+            border-left: 6px solid #2e7aff;
+            max-width: 650px;
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* responsive */
+        @media (max-width: 700px) {
+            .nickname { font-size: 2.4rem; }
+            .main-message { font-size: 1.5rem; }
+            .love-card { padding: 1.5rem; }
+            .btn { padding: 8px 20px; font-size: 0.9rem; }
+            .image-frame { width: 140px; height: 180px; }
+        }
+
+        /* Снежинки / кастомные частицы любви */
+        .custom-particle {
+            position: fixed;
+            pointer-events: none;
+            top: -10px;
+            font-size: 1.2rem;
+            animation: fallLove 6s linear forwards;
+            z-index: 9999;
+        }
+
+        @keyframes fallLove {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* волнистый эффект */
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Динамические звезды -->
+<div class="stars" id="starsContainer"></div>
+
+<div class="container">
+    <div class="love-card">
+        <div>
+            <i class="fas fa-star-of-life" style="color: #3e8eff; font-size: 2rem; opacity: 0.7;"></i>
+            <span class="nickname">✨ ЗАЙКА ✨</span>
+            <i class="fas fa-star-of-life" style="color: #3e8eff; font-size: 2rem; opacity: 0.7;"></i>
+        </div>
+        
+        <div class="main-message">
+            <i class="fas fa-heart heart-icon"></i> 
+            Я тебя люблю! 
+            <i class="fas fa-heart heart-icon"></i>
+        </div>
+        
+        <div class="description">
+            Ты — мой свет в бескрайней темноте, моя опора и самое тёплое чудо. <br>
+            Каждый день с тобой — это магия, и я безгранично счастлив(а), что ты есть, мой родной Зайка!
+        </div>
+        
+        <div class="btn-group">
+            <div class="btn" id="loveBtn">
+                <i class="fas fa-kiss-wink-heart"></i> Поцелуй для Зайки
+            </div>
+            <div class="btn" id="musicBtn">
+                <i class="fas fa-head-side-heart"></i> Шепот любви
+            </div>
+            <div class="btn" id="confettiBtn">
+                <i class="fas fa-heart-broken"></i> Взрыв сердечек
+            </div>
+        </div>
+
+        <!-- Секция изображений с романтическим смыслом -->
+        <div class="images-gallery">
+            <div class="image-frame">
+                <img src="./photo_2026-04-16_23-29-47.jpg" alt="влюбленная пара">
+                <div class="caption">Наша нежность</div>
+            </div>
+            <div class="image-frame">
+                <img src="./d62f73eab2e3ce9f3f0a44a4124f19c8.jpg" alt="луна и звезды">
+                <div class="caption">Ты и я</div>
+            </div>
+            <div class="image-frame">
+                <img src="./photo_2026-04-16_23-30-41.jpg" alt="объятия">
+                <div class="caption">Вечно вместе</div>
+            </div>
+        </div>
+
+        <!-- Счетчик поцелуев/обнимашек -->
+        <div class="secret-counter" id="counterBox">
+            <i class="fas fa-heart" style="color: #ff4d6d;"></i>
+            <span id="clickCount">0</span>
+            <span> раз(а) сказано "Люблю тебя, Зайка"</span>
+        </div>
+
+        <div class="love-quote">
+            <i class="fas fa-quote-left" style="margin-right: 10px; color: #2e7aff;"></i>
+            С каждым днём я влюбляюсь в тебя всё сильнее. Ты — лучшее, что случалось со мной, Зайка.
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-moon"></i> Для тебя, мой самый нежный и любимый <i class="fas fa-moon"></i>
+    </footer>
+</div>
+
+<script>
+    // 1. Создание звездного фона
+    const starsContainer = document.getElementById('starsContainer');
+    function generateStars() {
+        const starCount = 180;
+        for(let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 4 + 1.5;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 4 + 's';
+            star.style.animationDuration = Math.random() * 2 + 1.5 + 's';
+            star.style.backgroundColor = `hsl(${200 + Math.random() * 60}, 100%, 70%)`;
+            starsContainer.appendChild(star);
+        }
+    }
+    generateStars();
+
+    // 2. Анимация падающих сердечек (по клику на кнопки)
+    function createFloatingHeart(x, y) {
+        const heart = document.createElement('div');
+        heart.classList.add('custom-particle');
+        heart.innerHTML = '<i class="fas fa-heart" style="color: #ff4d8a; text-shadow: 0 0 8px #ff0066;"></i>';
+        heart.style.left = x + 'px';
+        heart.style.top = y + 'px';
+        heart.style.fontSize = (Math.random() * 20 + 18) + 'px';
+        heart.style.position = 'fixed';
+        heart.style.pointerEvents = 'none';
+        heart.style.zIndex = '10000';
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 6000);
+    }
+
+    function burstHeartsFromCenter() {
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+        for (let i = 0; i < 55; i++) {
+            setTimeout(() => {
+                const offsetX = (Math.random() - 0.5) * 400;
+                const offsetY = (Math.random() - 0.5) * 300;
+                const fakeDiv = document.createElement('div');
+                fakeDiv.classList.add('custom-particle');
+                fakeDiv.innerHTML = '<i class="fas fa-heart" style="color: #ff5c8a; filter: drop-shadow(0 0 6px #ff2a6e);"></i>';
+                fakeDiv.style.left = (centerX + offsetX) + 'px';
+                fakeDiv.style.top = (centerY + offsetY) + 'px';
+                fakeDiv.style.fontSize = (Math.random() * 24 + 16) + 'px';
+                fakeDiv.style.animation = 'fallLove 4s ease-out forwards';
+                document.body.appendChild(fakeDiv);
+                setTimeout(() => fakeDiv.remove(), 4500);
+            }, i * 25);
+        }
+    }
+
+    function createHeartRain(amount = 35) {
+        for(let i = 0; i < amount; i++) {
+            setTimeout(() => {
+                const randX = Math.random() * window.innerWidth;
+                const heartEl = document.createElement('div');
+                heartEl.classList.add('custom-particle');
+                heartEl.innerHTML = '<i class="fas fa-heart" style="color: #ff779e;"></i>';
+                heartEl.style.left = randX + 'px';
+                heartEl.style.top = '-20px';
+                heartEl.style.fontSize = (Math.random() * 24 + 14) + 'px';
+                heartEl.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                document.body.appendChild(heartEl);
+                setTimeout(() => heartEl.remove(), 5000);
+            }, i * 70);
+        }
+    }
+
+    // 3. Счетчик кликов с локальным сохранением
+    let loveCount = localStorage.getItem('loveCountZayka') ? parseInt(localStorage.getItem('loveCountZayka')) : 0;
+    const counterSpan = document.getElementById('clickCount');
+    counterSpan.innerText = loveCount;
+
+    function updateCounter() {
+        loveCount++;
+        counterSpan.innerText = loveCount;
+        localStorage.setItem('loveCountZayka', loveCount);
+        // добавляем анимацию счетчика
+        const counterBox = document.getElementById('counterBox');
+        counterBox.style.transform = 'scale(1.1)';
+        setTimeout(() => { counterBox.style.transform = 'scale(1)'; }, 200);
+    }
+
+    // красивое всплывающее уведомление для Зайки
+    function showFloatingMessage(text, color = '#b6e2ff') {
+        const msgDiv = document.createElement('div');
+        msgDiv.innerText = text;
+        msgDiv.style.position = 'fixed';
+        msgDiv.style.bottom = '30%';
+        msgDiv.style.left = '50%';
+        msgDiv.style.transform = 'translateX(-50%)';
+        msgDiv.style.background = 'rgba(0,20,50,0.9)';
+        msgDiv.style.backdropFilter = 'blur(10px)';
+        msgDiv.style.color = color;
+        msgDiv.style.padding = '12px 30px';
+        msgDiv.style.borderRadius = '50px';
+        msgDiv.style.fontSize = '1.3rem';
+        msgDiv.style.fontWeight = 'bold';
+        msgDiv.style.border = `2px solid ${color}`;
+        msgDiv.style.boxShadow = '0 0 25px #1e88e5';
+        msgDiv.style.zIndex = '10001';
+        msgDiv.style.fontFamily = 'Poppins, sans-serif';
+        msgDiv.style.whiteSpace = 'nowrap';
+        document.body.appendChild(msgDiv);
+        setTimeout(() => {
+            msgDiv.style.opacity = '0';
+            msgDiv.style.transition = 'opacity 0.5s';
+            setTimeout(() => msgDiv.remove(), 600);
+        }, 2000);
+    }
+
+    // 4. Основные кнопки с анимацией
+    const loveBtn = document.getElementById('loveBtn');
+    const musicBtn = document.getElementById('musicBtn');
+    const confettiBtn = document.getElementById('confettiBtn');
+
+    loveBtn.addEventListener('click', (e) => {
+        const rect = loveBtn.getBoundingClientRect();
+        const x = rect.left + rect.width/2;
+        const y = rect.top + rect.height/2;
+        for(let i = 0; i < 15; i++) {
+            setTimeout(() => {
+                createFloatingHeart(x - 20 + Math.random() * 40, y - 10 + Math.random() * 30);
+            }, i * 30);
+        }
+        updateCounter();
+        showFloatingMessage('💖 Люблю тебя, мой Зайка! 💖', '#ff88b5');
+        // дополнительно вибрация если поддерживается
+        if(navigator.vibrate) navigator.vibrate(100);
+        // маленькая анимация на кнопке
+        loveBtn.style.transform = 'scale(0.95)';
+        setTimeout(() => loveBtn.style.transform = '', 150);
+    });
+
+    musicBtn.addEventListener('click', () => {
+        // Имитация "шепота любви" - красивое всплывающее сообщение и дождь из звездочек
+        showFloatingMessage('💙 Шёпот: «Ты — моё счастье, Зайка» 💙', '#6ba5ff');
+        createHeartRain(28);
+        // дополнительно эффект пульсации на карточке
+        const card = document.querySelector('.love-card');
+        card.style.animation = 'none';
+        setTimeout(() => { card.style.animation = 'floatGlow 6s infinite ease-in-out'; }, 10);
+        if(navigator.vibrate) navigator.vibrate(50);
+    });
+
+    confettiBtn.addEventListener('click', () => {
+        burstHeartsFromCenter();
+        showFloatingMessage('💥 ТЫСЯЧА СЕРДЕЦ ДЛЯ ТЕБЯ, ЗАЙКА! 💥', '#ff4d6d');
+        // добавим конфетти-эффект из звездочек и сердечек
+        for(let i=0;i<70;i++) {
+            setTimeout(() => {
+                const randIcon = Math.random() > 0.5 ? '<i class="fas fa-heart"></i>' : '<i class="fas fa-star"></i>';
+                const particle = document.createElement('div');
+                particle.classList.add('custom-particle');
+                particle.innerHTML = randIcon;
+                particle.style.color = `hsl(${Math.random() * 30 + 330}, 100%, 65%)`;
+                particle.style.left = Math.random() * window.innerWidth + 'px';
+                particle.style.top = Math.random() * window.innerHeight * 0.7 + 'px';
+                particle.style.fontSize = (Math.random() * 28 + 12) + 'px';
+                particle.style.animation = `fallLove ${Math.random() * 2 + 3}s ease-out forwards`;
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 4000);
+            }, i * 20);
+        }
+        if(navigator.vibrate) navigator.vibrate(200);
+    });
+
+    // Добавим также анимацию при наведении на изображения (генерировать маленькое сердечко)
+    const images = document.querySelectorAll('.image-frame');
+    images.forEach(img => {
+        img.addEventListener('mouseenter', (e) => {
+            const rectImg = img.getBoundingClientRect();
+            const heartSmall = document.createElement('div');
+            heartSmall.classList.add('custom-particle');
+            heartSmall.innerHTML = '<i class="fas fa-heart" style="color:#ff608c"></i>';
+            heartSmall.style.left = (rectImg.left + rectImg.width/2) + 'px';
+            heartSmall.style.top = (rectImg.top - 8) + 'px';
+            heartSmall.style.fontSize = '22px';
+            heartSmall.style.animation = 'fallLove 1.2s ease-out forwards';
+            document.body.appendChild(heartSmall);
+            setTimeout(() => heartSmall.remove(), 1200);
+        });
+    });
+
+    // 5. Дополнительный эффект: при прокрутке появляются искры
+    window.addEventListener('scroll', () => {
+        if(Math.random() > 0.92) {
+            const heartScroll = document.createElement('div');
+            heartScroll.classList.add('custom-particle');
+            heartScroll.innerHTML = '<i class="fas fa-heart" style="color:#4080ff"></i>';
+            heartScroll.style.left = Math.random() * window.innerWidth + 'px';
+            heartScroll.style.top = window.scrollY + 20 + 'px';
+            heartScroll.style.fontSize = '16px';
+            heartScroll.style.animation = 'fallLove 2s linear forwards';
+            document.body.appendChild(heartScroll);
+            setTimeout(() => heartScroll.remove(), 2000);
+        }
+    });
+
+    // при загрузке страницы создать небольшой дождь из сердечек приветствия
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            createHeartRain(15);
+            showFloatingMessage('✨ Зайка, я сделал(а) это для тебя! ✨', '#b2e0ff');
+        }, 500);
+    });
+
+    // Добавляем интерактив с фоном - мерцание
+    setInterval(() => {
+        const starsAll = document.querySelectorAll('.star');
+        starsAll.forEach(star => {
+            if(Math.random() > 0.85) {
+                star.style.opacity = Math.random() * 0.8 + 0.4;
+            }
+        });
+    }, 800);
+</script>
+</body>
+</html>
+```
